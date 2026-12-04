@@ -8,15 +8,15 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 public class Receipt {
-    public static void generateReceipt(Order order) {
+    public static void generateReceipt(Order order, double amountPaid, double changeGiven) {
 
-        String receiptText = generateReceiptText(order); //Creates all receipt text and stores it as a String
+        String receiptText = generateReceiptText(order, amountPaid, changeGiven); //Creates all receipt text and stores it as a String
 
         System.out.print(receiptText);  // Display receipt to screen
         storeReceipt(receiptText); // Creates/saves receipt to a file
     }
     //Returns the entire receipt as a String; make it private because only the Receipt class uses it.
-    private static String generateReceiptText(Order order){
+    private static String generateReceiptText(Order order, double amountPaid, double changeGiven){
 
         StringBuilder receipt = new StringBuilder(); //Used for building large strings efficiently
 

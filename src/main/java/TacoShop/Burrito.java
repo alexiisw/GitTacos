@@ -37,12 +37,21 @@ public class Burrito extends TacoBase {
     public String getReceiptDetails() {
 
         return """
-                Burrito
-                Shell: %s
-                Meat: %s
-                Cheese: %s
-                Price: $%.2f
-                """
-                .formatted(getShell(), getMeat(), getCheese(), calculatePrice());
+            Burrito
+            ------------------
+            Size: %s
+            Shell: %s
+            Meat: %s
+            Extra Meat: %s
+            Cheese: %s
+            Extra Cheese: %s
+            Toppings: %s
+            Sauces: %s
+            Covered In Salsa: %s
+            Covered In Queso: %s
+            Price: $%.2f
+            """
+                .formatted(getSize(), getShell(), getMeat(), hasExtraMeat(), getCheese(), hasExtraCheese(),
+                        getToppings(), getSauces(), isCoveredInSalsa(), isCoveredInQueso(), calculatePrice());
     }
 }

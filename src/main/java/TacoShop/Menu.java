@@ -85,8 +85,7 @@ public class Menu {
                         System.out.println("Order cannot be empty.");
                         break;
                     }
-                    checkout(order);
-                    ordering = false;
+                    ordering = checkout(order, read);
                     break;
 
                 case 0:
@@ -367,30 +366,139 @@ public class Menu {
     }
     private static void addDrink(Order order, Scanner read) {
 
-        Drink drink = new Drink(DrinkSize.MEDIUM, "Coke");
+        System.out.println("""
+            Select Drink Size:
+            1) Small
+            2) Medium
+            3) Large
+            """);
+
+        int sizeChoice = read.nextInt();
+        read.nextLine();
+
+        DrinkSize size;
+
+        switch (sizeChoice) {
+            case 1 -> size = DrinkSize.SMALL;
+            case 2 -> size = DrinkSize.MEDIUM;
+            case 3 -> size = DrinkSize.LARGE;
+            default -> {
+                System.out.println("Invalid Selection.");
+                return;
+            }
+        }
+        System.out.println("""
+            Select Flavor:
+            1) Coke
+            2) Sprite
+            3) Dr Pepper
+            4) Root Beer
+            """);
+
+        int flavorChoice = read.nextInt();
+        read.nextLine();
+
+        String flavor;
+
+        switch (flavorChoice) {
+            case 1 -> flavor = "Coke";
+            case 2 -> flavor = "Sprite";
+            case 3 -> flavor = "Dr Pepper";
+            case 4 -> flavor = "Root Beer";
+            default -> {
+                System.out.println("Invalid Selection.");
+                return;
+            }
+        }
+
+        Drink drink = new Drink(size, flavor);
 
         order.addItem(drink);
 
-        System.out.println("Drink added.");
+        System.out.println("Drink Added!");
     }
     private static void addChipsAndSalsa(Order order, Scanner read) {
 
-        ChipsAndSalsa chips = new ChipsAndSalsa("Salsa Verde");
+        System.out.println("""
+            Select Salsa:
+            1) Salsa Verde
+            2) Salsa Roja
+            3) Chipotle
+            4) Habanero
+            5) Extra Hot
+            """);
 
+        int choice = read.nextInt();
+        read.nextLine();
+
+        String salsaType;
+
+        switch (choice) {
+
+            case 1 -> salsaType = "Salsa Verde";
+            case 2 -> salsaType = "Salsa Roja";
+            case 3 -> salsaType = "Chipotle";
+            case 4 -> salsaType = "Habanero";
+            case 5 -> salsaType = "Extra Hot";
+
+            default -> {
+                System.out.println("Invalid Selection.");
+                return;
+            }
+        }
+
+        ChipsAndSalsa chips = new ChipsAndSalsa(salsaType);
         order.addItem(chips);
 
-        System.out.println("Chips & Salsa added.");
+        System.out.println("Chips & Salsa Added!");
     }
-    private static void checkout(Order order) {
+    private static boolean checkout(Order order, Scanner read) {
+
         System.out.println("\nORDER DETAILS");
 
         for (MenuItem item : order.getItems()) {
+
             System.out.println(item.getReceiptDetails());
         }
-        System.out.printf("%nTOTAL: $%.2f%n", order.getTotal());
 
-        Receipt.generateReceipt(order);
+        double total = order.getTotal();
 
-        order.clearOrder();
+        System.out.printf("%nAmount Due: $%.2f%n", total);
+
+        System.out.print("Amount Paid: $");
+
+        double amountPaid = read.nextDouble();
+
+        read.nextLine();
+
+        if (amountPaid < total) {
+
+            System.out.println("Insufficient funds.");
+            return true;
+        }
+        double changeGiven = amountPaid - total;
+
+        System.out.printf("Change Due: $%.2f%n", changeGiven);
+
+        System.out.println("""
+            1) Confirm
+            0) Cancel
+            """);
+
+        int choice =
+                read.nextInt();
+
+        read.nextLine();
+
+        if (choice == 1) {
+
+            Receipt.generateReceipt(order, amountPaid, changeGiven);
+
+            order.clearOrder();
+            return false;
+        }
+
+        System.out.println("Order Cancelled.");
+        return true;
     }
 }
