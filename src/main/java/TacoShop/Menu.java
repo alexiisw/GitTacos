@@ -38,7 +38,6 @@ public class Menu {
             }
         }
     }
-
     public static void orderScreen(Scanner read) {
 
         Order order = new Order();
