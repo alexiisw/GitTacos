@@ -316,19 +316,15 @@ public class Menu {
         int choice = read.nextInt();
         read.nextLine();
 
-        switch (choice) {
-
-            case 1:
-                return TacoSize.SINGLE_TACO;
-
-            case 2:
-                return TacoSize.THREE_TACO_PLATE;
-
-            default:
+        return switch (choice) {
+            case 1 -> TacoSize.SINGLE_TACO;
+            case 2 -> TacoSize.THREE_TACO_PLATE;
+            default -> {
                 System.out.println("Invalid selection. Defaulting to Single Taco.");
 
-                return TacoSize.SINGLE_TACO;
-        }
+                yield TacoSize.SINGLE_TACO;
+            }
+        };
     }
     private static ShellType chooseShell(Scanner read) {
 
@@ -343,26 +339,18 @@ public class Menu {
         int choice = read.nextInt();
         read.nextLine();
 
-        switch (choice) {
-
-            case 1:
-                return ShellType.CORN;
-
-            case 2:
-                return ShellType.FLOUR;
-
-            case 3:
-                return ShellType.HARD_SHELL;
-
-            case 4:
-                return ShellType.BOWL;
-
-            default:
+        return switch (choice) {
+            case 1 -> ShellType.CORN;
+            case 2 -> ShellType.FLOUR;
+            case 3 -> ShellType.HARD_SHELL;
+            case 4 -> ShellType.BOWL;
+            default -> {
                 System.out.println(
                         "Invalid selection. Defaulting to Corn.");
 
-                return ShellType.CORN;
-        }
+                yield ShellType.CORN;
+            }
+        };
     }
     private static void addDrink(Order order, Scanner read) {
 
@@ -410,7 +398,6 @@ public class Menu {
                 return;
             }
         }
-
         Drink drink = new Drink(size, flavor);
 
         order.addItem(drink);
@@ -446,7 +433,6 @@ public class Menu {
                 return;
             }
         }
-
         ChipsAndSalsa chips = new ChipsAndSalsa(salsaType);
         order.addItem(chips);
 
@@ -460,19 +446,16 @@ public class Menu {
 
             System.out.println(item.getReceiptDetails());
         }
-
         double total = order.getTotal();
 
         System.out.printf("%nAmount Due: $%.2f%n", total);
 
         System.out.print("Amount Paid: $");
-
         double amountPaid = read.nextDouble();
 
         read.nextLine();
 
         if (amountPaid < total) {
-
             System.out.println("Insufficient funds.");
             return true;
         }
