@@ -1,8 +1,8 @@
-(taco shop) POS System
+Git Tacos POS System
 A Java console-based Point of Sale (POS) application for a custom taco restaurant.
 
 Overview
-(taco shop) allows customers to create fully customizable taco orders including:
+Git Tacos allows customers to create fully customizable taco orders including:
 
 Single Tacos
 3-Taco Plates
