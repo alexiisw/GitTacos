@@ -1,0 +1,60 @@
+                           Customer
+                               │
+                               ▼
+                            Main
+                               │
+                               ▼
+                         UserInterface
+                               │
+                               ▼
+                     <<interface>> Screen
+        ┌──────────────┬───────────────┬──────────────┬──────────────┐
+        ▼              ▼               ▼              ▼              ▼
+    HomeScreen    OrderScreen      AddTacoScreen  AddDrinkScreen CheckoutScreen
+                        │                │              │              │
+                        └────────┬───────┴──────┬───────┘              │
+                                 ▼              ▼                      ▼
+                            TacoCustomizer  DrinkCustomizer      OrderManager
+                                 │                                   │
+                                 ▼                                   ▼
+                               Taco                                ReceiptWriter
+                                 │                                   │
+                  ┌──────────────┼───────────────┐                   ▼
+                  ▼              ▼               ▼              Receipts Folder
+             SingleTaco     ThreeTacoPlate    Burrito
+                  │              │               │
+                  └───────┬──────┴───────┬───────┘
+                          ▼              ▼
+                        Shell         Topping
+                          │              │
+           ┌──────────────┼──────┐       ├─────────────────┐
+           ▼              ▼      ▼       ▼                 ▼
+         Corn          Flour   Hard   RegularTopping  PremiumTopping
+                                  │                       │
+                                  ▼                       ▼
+                                Bowl                 ┌───────────┐
+                                                     ▼           ▼
+                                                  Meat       Cheese
+                                                     │           │
+                                   ┌─────────────────┘           └────────────────┐
+                                   ▼                                              ▼
+                            Carne Asada                                   Queso Fresco
+                            Al Pastor                                     Oaxaca
+                            Carnitas                                     Cotija
+                            Pollo                                        Cheddar
+                            Chorizo
+                            Pescado
+
+
+                    Order
+                      │
+          ┌───────────┼────────────┐
+          ▼           ▼            ▼
+        Taco       Drink      ChipsAndSalsa
+          │           │
+          ▼           ▼
+     Taco Items   Drink Size
+                     │
+               ┌─────┼─────┐
+               ▼     ▼     ▼
+            Small Medium Large
